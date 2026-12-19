@@ -231,7 +231,8 @@ window.SITE = {
   ],
 
   /* Endorsements: short excerpts from recommendation letters. No contact details are shown. */
-  endorsements: [
+   endorseSheet:"https://script.google.com/macros/s/AKfycbxy3WU3vYhQOsGBK5ZpCCOy5ORc9uIiZK2PCiQs6pOQQuxnVTUVdxL06Xz6NyO_WlU/exec",
+  endorsements:[
     { name: "Prof. Md. Moinul Hossain, Ph.D.", initials: "MH", title: "Professor, Department of Civil and Environmental Engineering, Islamic University of Technology (IUT)",
       relation: "Undergraduate thesis supervisor and research collaborator",
       quote: "Her individual contribution to the Bayesian modeling was particularly impressive. She demonstrated the patience to work through demanding analytical tasks and the intellectual curiosity to investigate the meaning behind her results.",
