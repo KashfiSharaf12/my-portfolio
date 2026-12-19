@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kashfi Sharaf | Civil Engineering Lecturer & Urban Mobility Researcher</title>
+<meta name="claude:search" content="Academic portfolio website of a civil engineering lecturer and urban mobility researcher. Visitors read publications and open paper PDFs, view conference posters, certificates and a photo slideshow gallery, try an interactive walking-choice model, and send messages. Light, editorial single-page site with a transit-map hero and numbered sections.">
+<meta name="description" content="Kashfi Sharaf: Lecturer in Civil Engineering at UITS and urban mobility researcher working on transport psychology, Bayesian Belief Networks and gendered mobility in Dhaka.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div id="progress"></div>
+<header id="top-bar">
+  <a href="#home" class="logo">Kashfi<span>.</span></a>
+  <nav id="nav">
+    <a href="#about">About</a><a href="#research">Research</a><a href="#motion">In motion</a><a href="#publications">Publications</a><a href="#posters">Posters</a><a href="#experience">Experience</a><a href="#gallery">Gallery</a><a href="#contact">Contact</a>
+  </nav>
+  <a href="#contact" class="btn small">Let's collaborate</a>
+  <button id="menu-btn" aria-label="Open menu"><i class="fas fa-bars"></i></button>
+</header>
+
+<main>
+<!-- HERO -->
+<section id="home" class="hero">
+  <svg id="map" aria-hidden="true"></svg>
+  <div class="hero-inner">
+    <div class="hero-text">
+      <p class="eyebrow"><span id="h-role"></span><span class="caret"></span></p>
+      <h1 id="h-name"></h1>
+      <p class="lead" id="h-headline"></p>
+      <div class="actions">
+        <a href="#publications" class="btn"><i class="fas fa-book-open"></i> Read my research</a>
+        <a href="#projects" class="btn ghost"><i class="fas fa-route"></i> See projects</a>
+        <a id="cv-btn" class="btn ghost" hidden><i class="fas fa-download"></i> Download CV</a>
+      </div>
+    </div>
+    <aside class="status" id="status"></aside>
+  </div>
+  <div class="marquee"><div class="track" id="marquee"></div></div>
+</section>
+
+<!-- 01 ABOUT -->
+<section id="about" class="band">
+  <div class="wrap">
+    <div class="sec-head"><span class="num">01</span><h2>About</h2></div>
+    <div class="about">
+      <div class="photo"><img id="photo" alt="Portrait of Kashfi Sharaf"></div>
+      <div>
+        <div id="intro" class="intro"></div>
+        <div class="links" id="links"></div>
+      </div>
+    </div>
+    <div class="stats" id="stats"></div>
+  </div>
+</section>
+
+<!-- 02 EDUCATION -->
+<section id="education" class="band alt">
+  <div class="wrap">
+    <div class="sec-head"><span class="num">02</span><h2>Education</h2></div>
+    <div id="edu"></div>
+    <h3 class="sub" style="margin-top:40px">Standardized scores</h3>
+    <div class="grid2" id="scores"></div>
+    <h3 class="sub" style="margin-top:40px">Certifications & training</h3>
+    <div class="grid3" id="certs"></div>
+    <div class="sub-grid">
+      <div><h3 class="sub">Awards & honours</h3><div id="awards" class="mini-list"></div></div>
+      <div><h3 class="sub">Memberships</h3><div id="members" class="mini-list"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 RESEARCH -->
+<section id="research" class="band">
+  <div class="wrap">
+    <div class="sec-head"><span class="num">03</span><h2>Research interests</h2></div>
+    <div class="grid3" id="interests"></div>
+  </div>
+</section>
+
+<!-- RESEARCH IN MOTION -->
+<section id="motion" class="band alt">
+  <div class="wrap">
+    <div class="sec-head"><span class="num">04</span><h2>Research in motion</h2></div>
+    <p class="big narrow">Short animated explainers that walk through the key figures of each study.</p>
+    <div class="player">
+      <div class="screen">
+        <video id="vid" playsinline muted preload="metadata" controls></video>
+      </div>
+      <ol class="chapters" id="chapters"></ol>
+    </div>
+    <div class="vinfo" id="vinfo"></div>
+  </div>
+</section>
+
+<!-- 04 PUBLICATIONS -->
+<section id="publications" class="band">
+  <div class="wrap">
+    <div class="sec-head"><span class="num">05</span><h2>Publications</h2></div>
+        <div id="featured"></div>
+    <div class="tabs" id="pub-tabs" role="tablist"></div>
+    <div id="pubs"></div>
+  </div>
+</section>
+
+<!-- ACCOLADES -->
+<section id="accolades" class="band alt">
+  <div class="wrap">
+    <div class="sec-head"><span class="num">06</span><h2>Professional life accolades</h2></div>
+    <div id="acc"></div>
+  </div>
+</section>
+
+<!-- POSTERS -->
+<section id="posters" class="band">
+  <div class="wrap">
+    <div class="sec-head"><span class="num">07</span><h2>Posters & talks</h2></div>
+    <div id="poster-list"></div>
+    <h3 class="sub" style="margin-top:30px">Oral presentations</h3>
+    <div id="talks"></div>
+  </div>
+</section>
+
+<!-- 06 LAB -->
+<section id="lab" class="band alt">
+  <div class="wrap">
+    <div class="sec-head"><span class="num">08</span><h2>Commute choice simulator</h2></div>
+    <p class="muted narrow">How does a Dhaka commuter choose between walking, a rickshaw, the bus, the metro and ride-hailing? Pick a commuter or set the trip yourself, then watch the mode shares, the <b>safety tax</b> and the commute stress change. This is a simplified teaching model inspired by my research, not a published model.</p>
+    <div class="sim">
+      <div class="sim-in card">
+        <p class="sim-k">Try a commuter</p>
+        <div class="personas" id="personas"></div>
+        <div class="sim-ctl">
+          <div class="seg-row"><span>Traveller</span><div class="seg" data-k="gender"></div></div>
+          <div class="ctl"><label for="simDist">Trip distance<output id="simDist-o"></output></label><input type="range" id="simDist" min="1" max="20" step="0.5" value="8"></div>
+          <div class="seg-row"><span>Time of day</span><div class="seg" data-k="time"></div></div>
+          <div class="seg-row"><span>Monthly income</span><div class="seg" data-k="income"></div></div>
+          <div class="seg-row"><span>Weather</span><div class="seg" data-k="weather"></div></div>
+          <label class="sw"><input type="checkbox" id="simNear" checked><i class="tg"></i><span>Lives within a 10-minute walk of an MRT station</span></label>
+          <label class="sw"><input type="checkbox" id="simPolicy"><i class="tg"></i><span><b>Policy:</b> women-only coaches and lit, staffed waiting areas</span></label>
+        </div>
+      </div>
+      <div class="sim-out">
+        <div class="card sim-top">
+          <div class="pick" id="simPick"></div>
+          <div class="shares" id="simShares"></div>
+        </div>
+        <div class="sim-kpis" id="simKpis"></div>
+        <div class="card race">
+          <div class="race-head"><h3>Race the modes</h3><button type="button" class="btn small" id="raceBtn"><i class="fas fa-flag-checkered"></i> Start</button></div>
+          <div id="raceLanes"></div>
+          <p class="muted small" id="simNote"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 06 PROJECTS -->
+<section id="projects" class="band">
+  <div class="wrap">
+    <div class="sec-head"><span class="num">09</span><h2>Projects</h2></div>
+    <div class="tabs" id="proj-tabs"></div>
+    <div class="grid3" id="proj"></div>
+
+    <div class="fp">
+      <div class="fp-head">
+        <div><p class="fp-kicker">Where the work happens</p><h3>Research &amp; work footprint</h3>
+          <p class="muted">Study sites, talks and workplaces across Bangladesh. Tap a pin to see what happened there.</p></div>
+        <div class="fp-legend" id="fpLegend" role="group" aria-label="Filter the map"></div>
+      </div>
+      <div class="fp-body">
+        <figure class="fp-map"><svg id="fpBD" role="img" aria-label="Map of Bangladesh with study sites and talk venues"></svg><figcaption>Bangladesh</figcaption></figure>
+        <figure class="fp-map"><svg id="fpDhaka" role="img" aria-label="Close-up of Dhaka with MRT Line 6 and study sites"></svg><figcaption>Dhaka close-up · MRT Line 6 drawn schematically</figcaption></figure>
+        <aside class="fp-info" id="fpInfo" aria-live="polite"></aside>
+      </div>
+      <ul class="fp-abroad" id="fpAbroad"></ul>
+      <p class="fp-note">The study area is primarily Dhaka. Pins are placed at city or campus level.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 07 EXPERIENCE -->
+<section id="experience" class="band alt">
+  <div class="wrap">
+    <div class="sec-head"><span class="num">10</span><h2>Experience</h2></div>
+    <div class="tabs" id="exp-tabs"></div>
+    <div class="timeline" id="exp"></div>
+  </div>
+</section>
+
+<!-- 08 SKILLS -->
+<section id="skills" class="band">
+  <div class="wrap">
+    <div class="sec-head"><span class="num">11</span><h2>Skills & tools</h2></div>
+    <div class="grid2" id="skill-groups"></div>
+  </div>
+</section>
+
+<!-- 09 LEADERSHIP -->
+<section id="leadership" class="band alt">
+  <div class="wrap">
+    <div class="sec-head"><span class="num">12</span><h2>Leadership & service</h2></div>
+    <div class="timeline" id="lead"></div>
+  </div>
+</section>
+
+<!-- 13 ENDORSEMENTS -->
+<section id="endorsements" class="band">
+  <div class="wrap">
+    <div class="sec-head"><span class="num">13</span><h2>Endorsements</h2></div>
+    <div class="endorse">
+      <figure class="card quote" id="quote" aria-live="polite"></figure>
+      <form class="card form" id="endorseForm" data-type="Endorsement">
+        <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp">
+        <h3><i class="fas fa-pen-nib"></i> Your endorsement and feedback are highly valued!</h3>
+        <p class="muted small">Have we worked together on a project, paper or course? I would be grateful for a few words about the experience. Recommendations appear on this site after I approve them.</p>
+        <div class="two"><label>Your name *<input name="Name" required autocomplete="name"></label>
+        <label><span>Email <span class="opt">(optional)</span></span><input name="Email" type="email" autocomplete="email"></label></div>
+        <label>Position and affiliation *<input name="Position" required placeholder="e.g. Associate Professor, BUET"></label>
+        <div class="two"><label>How we worked together *<select name="Relationship" required>
+          <option value="">Choose one</option><option>Co-author on a paper</option><option>Project collaborator</option><option>Colleague</option><option>Supervisor or mentor</option><option>Student</option><option>Other</option></select></label>
+        <label>Project or paper<input name="Project" placeholder="Title or short description"></label></div>
+        <label>Your recommendation *<textarea name="Recommendation" rows="5" required minlength="30"></textarea></label>
+        <label class="check"><input type="checkbox" name="May publish" value="Yes"> You may show this on the website with my name and position</label>
+        <button class="btn" type="submit"><i class="fas fa-paper-plane"></i> Send recommendation</button>
+        <p class="form-msg" role="status"></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- 11 GALLERY -->
+<section id="gallery" class="band alt">
+  <div class="wrap">
+    <div class="sec-head"><span class="num">14</span><h2>Gallery</h2></div>
+    <div class="spot" id="spot">
+      <div class="spot-stage" id="spotStage"><button type="button" class="zoom-btn" id="spotZoom" aria-label="Open this photo full size"></button></div>
+      <div class="spot-side">
+        <span class="pill" id="spotCat"></span>
+        <h3 id="spotCap"></h3>
+        <span class="spot-count" id="spotCount"></span>
+        <div class="spot-ctrl">
+          <button type="button" id="spotPrev" aria-label="Previous photo"><i class="fas fa-chevron-left"></i></button>
+          <button type="button" id="spotPlay" aria-label="Pause slideshow"><i class="fas fa-pause"></i></button>
+          <button type="button" id="spotNext" aria-label="Next photo"><i class="fas fa-chevron-right"></i></button>
+          <div class="spot-bar"><i id="spotBar"></i></div>
+        </div>
+      </div>
+    </div>
+    <div class="strip" id="strip" aria-label="All photos"></div>
+    <h3 class="sub">Browse by moment</h3>
+    <div class="tabs" id="gal-tabs"></div>
+    <div class="gallery" id="gal"></div>
+  </div>
+</section>
+
+<!-- 12 RECOMMEND -->
+<section id="recommend" class="band">
+  <div class="wrap">
+    <div class="sec-head"><span class="num">15</span><h2>Recommend me something</h2></div>
+    <div class="grid2">
+      <form class="card form" id="paperForm" data-type="Research Paper">
+        <h3><i class="fas fa-book-reader"></i> Suggest a paper</h3>
+        <p class="muted small">Found an inspiring paper on urban transit or Bayesian modelling? Add it to my reading list.</p>
+        <label>Paper title or topic *<input name="Paper Title" required placeholder="e.g. Spatial cognition in high-density transit nodes"></label>
+        <label>DOI, URL or authors *<input name="Link or Authors" required placeholder="https://doi.org/..."></label>
+        <label>Why read it?<textarea name="Why" rows="3"></textarea></label>
+        <label>Your name or email (optional)<input name="From"></label>
+        <button class="btn" type="submit"><i class="fas fa-paper-plane"></i> Send suggestion</button>
+        <p class="form-msg" role="status"></p>
+      </form>
+      <form class="card form" id="movieForm" data-type="Movie">
+        <h3><i class="fas fa-film"></i> Suggest a movie</h3>
+        <p class="muted small">When the models are paused, cinema takes over. What should I watch next?</p>
+        <label>Movie title & year *<input name="Movie" required placeholder="e.g. Stalker (1979)"></label>
+        <label>Director or genre *<input name="Director / Genre" required placeholder="e.g. Andrei Tarkovsky / Sci-Fi"></label>
+        <label>Why must I watch it?<textarea name="Why" rows="3"></textarea></label>
+        <label>Your name (optional)<input name="From"></label>
+        <button class="btn" type="submit"><i class="fas fa-ticket-alt"></i> Send movie</button>
+        <p class="form-msg" role="status"></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- 11 CONTACT -->
+<section id="contact" class="band contact">
+  <div class="wrap">
+    <div class="sec-head"><span class="num">16</span><h2>Start a conversation</h2></div>
+    <p class="big narrow">Open to research collaborations, student supervision and conversations about safer, fairer cities. Tell me what brings you here and the message will shape itself.</p>
+    <div class="talk">
+      <div class="talk-side">
+        <p class="sim-k">1 · What brings you here?</p>
+        <div class="intents" id="intents" role="radiogroup" aria-label="Reason for getting in touch"></div>
+        <p class="sim-k">2 · Topics you have in mind <span class="muted">(optional)</span></p>
+        <div class="topics" id="topics"></div>
+        <div class="talk-meta">
+          <div class="clock card" id="clock"></div>
+          <div class="card mailbox"><small>Prefer email?</small><a id="mailLink" href="#"></a>
+            <button type="button" class="btn ghost small" id="copyMail"><i class="fas fa-copy"></i> Copy address</button></div>
+        </div>
+        <ul class="contact-links" id="contact-list"></ul>
+      </div>
+      <form class="card form" id="contactForm" data-type="Contact">
+        <p class="sim-k">3 · Your message</p>
+        <h3 id="formTitle">Say hello</h3>
+        <p class="muted small" id="formHint"></p>
+        <input type="hidden" name="Reason" id="fReason"><input type="hidden" name="Topics" id="fTopics">
+        <div class="two"><label>Name *<input name="Name" required autocomplete="name"></label>
+        <label>Email *<input name="Email" type="email" required autocomplete="email"></label></div>
+        <label>Subject<input name="Subject" id="fSubject"></label>
+        <label>Message *<textarea name="Message" id="fMsg" rows="6" required maxlength="2000"></textarea><span class="count" id="fCount">0 / 2000</span></label>
+        <button class="btn" type="submit"><i class="fas fa-paper-plane"></i> Send message</button>
+        <p class="form-msg" role="status"></p>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p>© <span id="year"></span> Kashfi Sharaf · Urban mobility research, Dhaka</p>
+  <nav class="foot-icons" id="footIcons" aria-label="Profiles"></nav>
+  <a href="#home">Back to top <i class="fas fa-arrow-up"></i></a>
+</footer>
+
+<a href="#home" id="to-top" aria-label="Back to top"><i class="fas fa-arrow-up"></i></a>
+
+<!-- PDF viewer -->
+<div class="modal" id="pdfModal" hidden>
+  <div class="modal-box">
+    <div class="modal-head"><span id="pdfTitle">Paper</span><span class="mh-act"><a id="pdfOpen" target="_blank" rel="noopener">Open in new tab <i class="fas fa-arrow-up-right-from-square"></i></a><button id="pdfClose" aria-label="Close">&times;</button></span></div>
+    <iframe id="pdfFrame" title="Paper PDF"></iframe>
+    <div id="imgBox" hidden><img id="imgView" alt=""></div>
+    <div id="galNav" hidden><button id="galPrev" aria-label="Previous photo"><i class="fas fa-chevron-left"></i></button><p id="galCap"></p><button id="galNext" aria-label="Next photo"><i class="fas fa-chevron-right"></i></button></div>
+  </div>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/bd-map.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
