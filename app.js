@@ -113,10 +113,10 @@ $("interests").innerHTML = S.interests.map(r => `<div class="card interest"><i c
   const V = S.videos || [], vid = $("vid"); if (!V.length) return;
   let cur = 0, userPicked = false;
   $("chapters").innerHTML = V.map((v, i) => `<li><button type="button" data-v="${i}">
-    <img src="research/${esc(v.id)}.jpg" alt="" loading="lazy"><span><b>${esc(v.title)}</b><small>${esc(v.venue)} · ${esc(v.len)}</small></span><i class="bar"><i></i></i></button></li>`).join("");
+    <img src="${esc(v.id)}.jpg" alt="" loading="lazy"><span><b>${esc(v.title)}</b><small>${esc(v.venue)} · ${esc(v.len)}</small></span><i class="bar"><i></i></i></button></li>`).join("");
   function pick(i, play) {
     cur = (i + V.length) % V.length; const v = V[cur];
-    vid.poster = `research/${v.id}.jpg`; vid.src = `research/${v.id}.mp4`;
+    vid.poster = `${v.id}.jpg`; vid.src = `${v.id}.mp4`;
     $("chapters").querySelectorAll("button").forEach((b, k) => b.classList.toggle("on", k === cur));
     $("vinfo").innerHTML = `<div><span class="pill">${esc(v.venue)}</span><h3>${esc(v.title)}</h3><p>${esc(v.text)}</p></div>
       <div class="vfacts">${v.facts.map(([n, l]) => `<div><b>${esc(n)}</b><span>${esc(l)}</span></div>`).join("")}</div>`;
