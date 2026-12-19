@@ -17,8 +17,7 @@ window.SITE = {
   motto: "Ad Astra Per Aspera",
   headline: "I study how people transport through the megacities, and how they respond to traffic.",
   intro: [
-    "I am a Lecturer in Civil Engineering at the University of Information Technology and Sciences (UITS), Dhaka, and a transport researcher who asks why people travel the way they do. My work sits where transport engineering meets psychology: how safety, fear, comfort and confidence shape the choices commuters make every day.",
-    "Using Bayesian Belief Networks, econometric models and computer vision (YOLOv8), I study gendered empowerment on the Dhaka MRT, the hidden safety tax women pay to travel, the barriers that keep people from walking and cycling, and pedestrian risk on busy highways. This work has appeared in Transportation Research Part F, in a sole-authored paper, and at three consecutive TRB Annual Meetings.",
+    "I am a Lecturer in Civil Engineering at the University of Information Technology and Sciences (UITS), Dhaka, and a transport researcher who asks why people travel the way they do. My work sits where transport engineering meets psychology: how safety, fear, comfort and confidence shape the choices commuters make every day.Using Bayesian Belief Networks, econometric models and computer vision (YOLOv8), I study gendered empowerment on the Dhaka MRT, the hidden safety tax women pay to travel, the barriers that keep people from walking and cycling, and pedestrian risk on busy highways. This work has appeared in Transportation Research Part F, in a sole-authored paper, and at three consecutive TRB Annual Meetings.",
     "In the classroom I teach transportation, traffic and environmental engineering and supervise student research and design projects. My goal is to build evidence that makes cities of the Global South safer, fairer and easier to move through."
   ],
 
