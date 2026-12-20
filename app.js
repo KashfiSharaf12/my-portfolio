@@ -20,10 +20,13 @@ const bold = (txt, name) => esc(txt).replace(esc(name), `<strong>${esc(name)}</s
 /* ---------- hero ---------- */
 /* typing effect cycling through roles */
 (function typeRoles() {
-  const el = $("h-role"), roles = S.roles?.length ? S.roles : [S.role];
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches || roles.length < 2) { el.textContent = roles[0]; return; }
+  const el = $("h-role"), en = S.roles?.length ? S.roles : [S.role];
+  const R = () => (document.documentElement.lang === "bn" && S.bn?.roles?.length) ? S.bn.roles : en;
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches || en.length < 2) { el.textContent = R()[0]; document.addEventListener("langchange", () => el.textContent = R()[0]); return; }
   let i = 0, n = 0, del = false;
+  document.addEventListener("langchange", () => { n = 0; del = false; });
   (function step() {
+    const roles = R(); i %= roles.length;
     const w = roles[i];
     n += del ? -1 : 1;
     el.textContent = w.slice(0, n);
@@ -34,9 +37,10 @@ const bold = (txt, name) => esc(txt).replace(esc(name), `<strong>${esc(name)}</s
   })();
 })();
 $("h-name").textContent = S.name;
-$("h-headline").innerHTML = (S.motto ? `<span class="motto">${esc(S.motto)}</span>` : "") + esc(S.headline);
+$("h-headline").innerHTML = (S.motto ? `<span class="motto">${esc(S.motto)}</span>` : "") + `<span data-bn="${esc(S.bn?.headline || "")}">${esc(S.headline)}</span>`;
 if (S.cv) { const b = $("cv-btn"); b.hidden = false; b.href = S.cv; b.setAttribute("download", ""); }
-$("status").innerHTML = `<h3><i class="fas fa-circle"></i> Status & footprint</h3><dl>${S.status.map(s => `<div><dt>${esc(s.label)}</dt><dd>${esc(s.value)}</dd></div>`).join("")}</dl>`;
+$("heroLinks").innerHTML = S.links.map(l => `<a href="${esc(l.url)}" target="_blank" rel="noopener" title="${esc(l.label)}">${icon(l.icon)}<span>${esc(l.label)}</span></a>`).join("");
+$("status").innerHTML = `<h3><i class="fas fa-circle"></i> <span data-bn="${esc(S.bn?.statusTitle || "")}">Status & footprint</span></h3><dl>${S.status.map((s, i) => `<div><dt data-bn="${esc(S.bn?.status?.[i]?.[0] || "")}">${esc(s.label)}</dt><dd data-bn="${esc(S.bn?.status?.[i]?.[1] || "")}">${esc(s.value)}</dd></div>`).join("")}</dl>`;
 const kw = S.keywords.map(k => `<span>${esc(k)}</span>`).join("");
 $("marquee").innerHTML = kw + kw;
 
@@ -83,9 +87,9 @@ $("marquee").innerHTML = kw + kw;
 
 /* ---------- about ---------- */
 $("photo").src = S.photo;
-$("intro").innerHTML = [].concat(S.intro).map((t, i) => `<p class="intro-p">${esc(t)}</p>`).join("");
+$("intro").innerHTML = [].concat(S.intro).map((t, i) => `<p class="intro-p" data-bn="${esc(S.bn?.intro?.[i] || "")}">${esc(t)}</p>`).join("");
 $("links").innerHTML = S.links.map(l => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${icon(l.icon)} ${esc(l.label)}</a>`).join("");
-$("stats").innerHTML = S.stats.map(s => `<div class="stat"><b data-to="${+s.value}" data-suf="${esc(s.suffix)}">${+s.value}${esc(s.suffix)}</b><span>${esc(s.label)}</span></div>`).join("");
+$("stats").innerHTML = S.stats.map((s, i) => `<div class="stat"><b data-to="${+s.value}" data-suf="${esc(s.suffix)}">${+s.value}${esc(s.suffix)}</b><span data-bn="${esc(S.bn?.stats?.[i] || "")}">${esc(s.label)}</span></div>`).join("");
 
 /* ---------- education ---------- */
 $("edu").innerHTML = S.education.map(e => `<div class="card edu">
@@ -680,4 +684,25 @@ const spy = new IntersectionObserver(es => es.forEach(en => {
   if (en.isIntersecting) navLinks.forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + en.target.id));
 }), { rootMargin: "-45% 0px -50% 0px" });
 document.querySelectorAll("main section[id]").forEach(s => spy.observe(s));
+
+/* ---------- English / Bangla switch ---------- */
+(function lang() {
+  const btn = $("langBtn"); if (!btn) return;
+  const els = () => document.querySelectorAll("[data-bn]");
+  function set(l) {
+    document.documentElement.lang = l;
+    els().forEach(el => {
+      if (!el.dataset.bn) return;
+      if (el.dataset.en === undefined) el.dataset.en = el.textContent;
+      el.textContent = l === "bn" ? el.dataset.bn : el.dataset.en;
+    });
+    btn.classList.toggle("is-bn", l === "bn");
+    btn.setAttribute("aria-pressed", l === "bn");
+    try { localStorage.setItem("lang", l); } catch (e) {}
+    document.dispatchEvent(new Event("langchange"));
+  }
+  btn.addEventListener("click", () => set(document.documentElement.lang === "bn" ? "en" : "bn"));
+  let saved = null; try { saved = localStorage.getItem("lang"); } catch (e) {}
+  if (saved === "bn" || /[?&]lang=bn/.test(location.search)) set("bn");
+})();
 }

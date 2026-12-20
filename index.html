@@ -4,10 +4,65 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kashfi Sharaf | Civil Engineering Lecturer & Urban Mobility Researcher</title>
-<meta name="claude:search" content="Academic portfolio website of a civil engineering lecturer and urban mobility researcher. Visitors read publications and open paper PDFs, view conference posters, certificates and a photo slideshow gallery, try an interactive walking-choice model, and send messages. Light, editorial single-page site with a transit-map hero and numbered sections.">
+<meta name="claude:search" content="Academic portfolio website of a civil engineering lecturer and urban mobility researcher. Visitors read publications and open paper PDFs, view conference posters, certificates and a photo slideshow gallery, try an interactive walking-choice model, and send messages. Light, editorial single-page site with an English / Bangla language switch with a transit-map hero and numbered sections.">
 <meta name="description" content="Kashfi Sharaf: Lecturer in Civil Engineering at UITS and urban mobility researcher working on transport psychology, Bayesian Belief Networks and gendered mobility in Dhaka.">
+<link rel="canonical" href="https://kashfisharaf.netlify.app/">
+<meta name="author" content="Kashfi Sharaf">
+<meta name="keywords" content="Kashfi Sharaf, UITS, civil engineering, transport research, travel behaviour, Dhaka, Bayesian Belief Network, urban mobility, Dhaka MRT">
+<meta name="theme-color" content="#fffaf3">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kashfi Sharaf">
+<meta property="og:title" content="Kashfi Sharaf | Civil Engineering Lecturer & Transport Researcher">
+<meta property="og:description" content="Lecturer in Civil Engineering at UITS, Dhaka. Research on travel behaviour, gendered mobility, Bayesian Belief Networks and pedestrian safety in Dhaka.">
+<meta property="og:url" content="https://kashfisharaf.netlify.app/">
+<meta property="og:image" content="https://kashfisharaf.netlify.app/og-image.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Kashfi Sharaf, Lecturer in Civil Engineering at UITS">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Kashfi Sharaf | Civil Engineering Lecturer & Transport Researcher">
+<meta name="twitter:description" content="Travel behaviour, gendered mobility and pedestrian safety research in Dhaka.">
+<meta name="twitter:image" content="https://kashfisharaf.netlify.app/og-image.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23c0532d'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='38' font-weight='700' fill='%23fffaf3' text-anchor='middle'%3EK%3C/text%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Person",
+ "name": "Kashfi Sharaf",
+ "url": "https://kashfisharaf.netlify.app/",
+ "image": "https://kashfisharaf.netlify.app/profile.jpg",
+ "jobTitle": "Lecturer in Civil Engineering",
+ "worksFor": {
+  "@type": "CollegeOrUniversity",
+  "name": "University of Information Technology and Sciences (UITS)"
+ },
+ "alumniOf": {
+  "@type": "CollegeOrUniversity",
+  "name": "Islamic University of Technology (IUT)"
+ },
+ "address": {
+  "@type": "PostalAddress",
+  "addressLocality": "Dhaka",
+  "addressCountry": "BD"
+ },
+ "knowsAbout": [
+  "Transportation engineering",
+  "Travel behaviour",
+  "Bayesian Belief Networks",
+  "Urban mobility",
+  "Pedestrian safety"
+ ],
+ "sameAs": [
+  "https://www.linkedin.com/in/kashfi-sharaf-30a300284",
+  "https://www.researchgate.net/profile/Kashfi-Sharaf",
+  "https://scholar.google.com/citations?hl=en&user=fOEB3zUAAAAJ",
+  "https://orcid.org/0009-0004-5665-7471",
+  "https://www.alphaxiv.org/@kashfi-sharaf",
+  "https://uits.ac.bd/faculty-profile-ce/6"
+ ]
+}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Inter:wght@400;500;600&family=Noto+Sans+Bengali:wght@400;500;600&family=Noto+Serif+Bengali:wght@500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -17,9 +72,10 @@
 <header id="top-bar">
   <a href="#home" class="logo">Kashfi<span>.</span></a>
   <nav id="nav">
-    <a href="#about">About</a><a href="#research">Research</a><a href="#motion">In motion</a><a href="#publications">Publications</a><a href="#posters">Posters</a><a href="#experience">Experience</a><a href="#gallery">Gallery</a><a href="#contact">Contact</a>
+    <a href="#about" data-bn="পরিচিতি">About</a><a href="#research" data-bn="গবেষণা">Research</a><a href="#motion" data-bn="চলমান গবেষণা">In motion</a><a href="#publications" data-bn="প্রকাশনা">Publications</a><a href="#posters" data-bn="পোস্টার">Posters</a><a href="#experience" data-bn="অভিজ্ঞতা">Experience</a><a href="#gallery" data-bn="গ্যালারি">Gallery</a><a href="#contact" data-bn="যোগাযোগ">Contact</a>
   </nav>
-  <a href="#contact" class="btn small">Let's collaborate</a>
+  <button type="button" id="langBtn" class="lang-btn" aria-label="বাংলায় দেখুন / View in English" title="Switch language"><span class="lb-en">EN</span><span class="lb-bn">বাং</span></button>
+  <a href="#contact" class="btn small" data-bn="একসাথে কাজ করি">Let's collaborate</a>
   <button id="menu-btn" aria-label="Open menu"><i class="fas fa-bars"></i></button>
 </header>
 
@@ -33,9 +89,11 @@
       <h1 id="h-name"></h1>
       <p class="lead" id="h-headline"></p>
       <div class="actions">
-        <a href="#publications" class="btn"><i class="fas fa-book-open"></i> Read my research</a>
-        <a href="#projects" class="btn ghost"><i class="fas fa-route"></i> See projects</a>
-        <a id="cv-btn" class="btn ghost" hidden><i class="fas fa-download"></i> Download CV</a>
+        <a href="#publications" class="btn"><i class="fas fa-book-open"></i> <span data-bn="আমার গবেষণা পড়ুন">Read my research</span></a>
+        <a href="#projects" class="btn ghost"><i class="fas fa-route"></i> <span data-bn="প্রকল্পগুলো দেখুন">See projects</span></a>
+        <a id="cv-btn" class="btn ghost" hidden><i class="fas fa-download"></i> <span data-bn="সিভি ডাউনলোড">Download CV</span></a>
+      </div>
+      <div class="hero-profiles" id="heroLinks" aria-label="Academic profiles">
       </div>
     </div>
     <aside class="status" id="status"></aside>
@@ -45,13 +103,13 @@
 
 <!-- NEWS -->
 <section id="news" class="news" aria-label="News">
-  <div class="wrap news-wrap"><span class="news-k"><i class="fas fa-bullhorn"></i> News</span><div class="news-list" id="newsList"></div></div>
+  <div class="wrap news-wrap"><span class="news-k"><i class="fas fa-bullhorn"></i> <span data-bn="খবর">News</span></span><div class="news-list" id="newsList"></div></div>
 </section>
 
 <!-- 01 ABOUT -->
 <section id="about" class="band">
   <div class="wrap">
-    <div class="sec-head"><span class="num">01</span><h2>About</h2></div>
+    <div class="sec-head"><span class="num">01</span><h2 data-bn="পরিচিতি">About</h2></div>
     <div class="about">
       <div class="photo"><img id="photo" alt="Portrait of Kashfi Sharaf"></div>
       <div>
@@ -66,7 +124,7 @@
 <!-- 02 EDUCATION -->
 <section id="education" class="band alt">
   <div class="wrap">
-    <div class="sec-head"><span class="num">02</span><h2>Education</h2></div>
+    <div class="sec-head"><span class="num">02</span><h2 data-bn="শিক্ষা">Education</h2></div>
     <div id="edu"></div>
     <h3 class="sub" style="margin-top:40px">Standardized scores</h3>
     <div class="grid2" id="scores"></div>
@@ -82,7 +140,7 @@
 <!-- 03 RESEARCH -->
 <section id="research" class="band">
   <div class="wrap">
-    <div class="sec-head"><span class="num">03</span><h2>Research interests</h2></div>
+    <div class="sec-head"><span class="num">03</span><h2 data-bn="গবেষণার আগ্রহ">Research interests</h2></div>
     <div class="grid3" id="interests"></div>
   </div>
 </section>
@@ -90,7 +148,7 @@
 <!-- RESEARCH IN MOTION -->
 <section id="motion" class="band alt">
   <div class="wrap">
-    <div class="sec-head"><span class="num">04</span><h2>Research in motion</h2></div>
+    <div class="sec-head"><span class="num">04</span><h2 data-bn="গবেষণা, গতিময় রূপে">Research in motion</h2></div>
     <p class="big narrow">Short animated explainers that walk through the key figures of each study.</p>
     <div class="player">
       <div class="screen">
@@ -105,7 +163,7 @@
 <!-- 04 PUBLICATIONS -->
 <section id="publications" class="band">
   <div class="wrap">
-    <div class="sec-head"><span class="num">05</span><h2>Publications</h2></div>
+    <div class="sec-head"><span class="num">05</span><h2 data-bn="প্রকাশনা">Publications</h2></div>
         <div id="featured"></div>
     <div class="tabs" id="pub-tabs" role="tablist"></div>
     <div id="pubs"></div>
@@ -115,7 +173,7 @@
 <!-- ACCOLADES -->
 <section id="accolades" class="band alt">
   <div class="wrap">
-    <div class="sec-head"><span class="num">06</span><h2>Professional life accolades</h2></div>
+    <div class="sec-head"><span class="num">06</span><h2 data-bn="পেশাগত স্বীকৃতি">Professional life accolades</h2></div>
     <div id="acc"></div>
   </div>
 </section>
@@ -123,7 +181,7 @@
 <!-- POSTERS -->
 <section id="posters" class="band">
   <div class="wrap">
-    <div class="sec-head"><span class="num">07</span><h2>Posters & talks</h2></div>
+    <div class="sec-head"><span class="num">07</span><h2 data-bn="পোস্টার ও বক্তৃতা">Posters & talks</h2></div>
     <div id="poster-list"></div>
     <h3 class="sub" style="margin-top:30px">Oral presentations</h3>
     <div id="talks"></div>
@@ -133,7 +191,7 @@
 <!-- 06 LAB -->
 <section id="lab" class="band alt">
   <div class="wrap">
-    <div class="sec-head"><span class="num">08</span><h2>Commute choice simulator</h2></div>
+    <div class="sec-head"><span class="num">08</span><h2 data-bn="যাতায়াত পছন্দ সিমুলেটর">Commute choice simulator</h2></div>
     <p class="muted narrow">How does a Dhaka commuter choose between walking, a rickshaw, the bus, the metro and ride-hailing? Pick a commuter or set the trip yourself, then watch the mode shares, the <b>safety tax</b> and the commute stress change. This is a simplified teaching model inspired by my research, not a published model.</p>
     <div class="sim">
       <div class="sim-in card">
@@ -168,7 +226,7 @@
 <!-- 06 PROJECTS -->
 <section id="projects" class="band">
   <div class="wrap">
-    <div class="sec-head"><span class="num">09</span><h2>Projects</h2></div>
+    <div class="sec-head"><span class="num">09</span><h2 data-bn="প্রকল্প">Projects</h2></div>
     <div class="tabs" id="proj-tabs"></div>
     <div class="grid3" id="proj"></div>
 
@@ -192,7 +250,7 @@
 <!-- 07 EXPERIENCE -->
 <section id="experience" class="band alt">
   <div class="wrap">
-    <div class="sec-head"><span class="num">10</span><h2>Experience</h2></div>
+    <div class="sec-head"><span class="num">10</span><h2 data-bn="অভিজ্ঞতা">Experience</h2></div>
     <div class="tabs" id="exp-tabs"></div>
     <div class="timeline" id="exp"></div>
   </div>
@@ -201,7 +259,7 @@
 <!-- TEACHING -->
 <section id="teaching" class="band">
   <div class="wrap">
-    <div class="sec-head"><span class="num">11</span><h2>Teaching &amp; supervision</h2></div>
+    <div class="sec-head"><span class="num">11</span><h2 data-bn="শিক্ষকতা ও তত্ত্বাবধান">Teaching &amp; supervision</h2></div>
     <div class="teach">
       <div>
         <h3 class="sub">Courses I teach at UITS</h3>
@@ -222,7 +280,7 @@
 <!-- 08 SKILLS -->
 <section id="skills" class="band alt">
   <div class="wrap">
-    <div class="sec-head"><span class="num">12</span><h2>Skills & tools</h2></div>
+    <div class="sec-head"><span class="num">12</span><h2 data-bn="দক্ষতা ও টুলস">Skills & tools</h2></div>
     <div class="grid2" id="skill-groups"></div>
   </div>
 </section>
@@ -230,7 +288,7 @@
 <!-- 09 LEADERSHIP -->
 <section id="leadership" class="band">
   <div class="wrap">
-    <div class="sec-head"><span class="num">13</span><h2>Leadership & service</h2></div>
+    <div class="sec-head"><span class="num">13</span><h2 data-bn="নেতৃত্ব ও সেবা">Leadership & service</h2></div>
     <div class="timeline" id="lead"></div>
   </div>
 </section>
@@ -238,7 +296,7 @@
 <!-- 13 ENDORSEMENTS -->
 <section id="endorsements" class="band alt">
   <div class="wrap">
-    <div class="sec-head"><span class="num">14</span><h2>Endorsements</h2></div>
+    <div class="sec-head"><span class="num">14</span><h2 data-bn="সুপারিশ ও মতামত">Endorsements</h2></div>
     <div class="endorse">
       <figure class="card quote" id="quote" aria-live="polite"></figure>
       <form class="card form" id="endorseForm" data-type="Endorsement">
@@ -263,7 +321,7 @@
 <!-- 11 GALLERY -->
 <section id="gallery" class="band">
   <div class="wrap">
-    <div class="sec-head"><span class="num">15</span><h2>Gallery</h2></div>
+    <div class="sec-head"><span class="num">15</span><h2 data-bn="গ্যালারি">Gallery</h2></div>
     <div class="spot" id="spot">
       <div class="spot-stage" id="spotStage"><button type="button" class="zoom-btn" id="spotZoom" aria-label="Open this photo full size"></button></div>
       <div class="spot-side">
@@ -288,7 +346,7 @@
 <!-- 12 RECOMMEND -->
 <section id="recommend" class="band alt">
   <div class="wrap">
-    <div class="sec-head"><span class="num">16</span><h2>Recommend me something</h2></div>
+    <div class="sec-head"><span class="num">16</span><h2 data-bn="আমাকে কিছু সুপারিশ করুন">Recommend me something</h2></div>
     <div class="grid2">
       <form class="card form" id="paperForm" data-type="Research Paper">
         <h3><i class="fas fa-book-reader"></i> Suggest a paper</h3>
@@ -317,8 +375,8 @@
 <!-- 11 CONTACT -->
 <section id="contact" class="band contact">
   <div class="wrap">
-    <div class="sec-head"><span class="num">17</span><h2>Start a conversation</h2></div>
-    <p class="big narrow">Open to research collaborations, student supervision and conversations about safer, fairer cities. Tell me what brings you here and the message will shape itself.</p>
+    <div class="sec-head"><span class="num">17</span><h2 data-bn="আলাপ শুরু করুন">Start a conversation</h2></div>
+    <p class="big narrow" data-bn="গবেষণা সহযোগিতা, শিক্ষার্থী তত্ত্বাবধান এবং আরও নিরাপদ ও ন্যায্য শহর নিয়ে আলোচনার জন্য আমি সবসময় আগ্রহী। কেন যোগাযোগ করছেন তা জানান, বার্তাটি সেই অনুযায়ী সেজে উঠবে।">Open to research collaborations, student supervision and conversations about safer, fairer cities. Tell me what brings you here and the message will shape itself.</p>
     <div class="talk">
       <div class="talk-side">
         <p class="sim-k">1 · What brings you here?</p>
@@ -352,7 +410,7 @@
 <footer>
   <p>© <span id="year"></span> Kashfi Sharaf · Urban mobility research, Dhaka</p>
   <nav class="foot-icons" id="footIcons" aria-label="Profiles"></nav>
-  <a href="#home">Back to top <i class="fas fa-arrow-up"></i></a>
+  <a href="#home"><span data-bn="উপরে ফিরুন">Back to top</span> <i class="fas fa-arrow-up"></i></a>
 </footer>
 
 <a href="#home" id="to-top" aria-label="Back to top"><i class="fas fa-arrow-up"></i></a>
