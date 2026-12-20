@@ -43,6 +43,11 @@
   <div class="marquee"><div class="track" id="marquee"></div></div>
 </section>
 
+<!-- NEWS -->
+<section id="news" class="news" aria-label="News">
+  <div class="wrap news-wrap"><span class="news-k"><i class="fas fa-bullhorn"></i> News</span><div class="news-list" id="newsList"></div></div>
+</section>
+
 <!-- 01 ABOUT -->
 <section id="about" class="band">
   <div class="wrap">
@@ -193,26 +198,47 @@
   </div>
 </section>
 
-<!-- 08 SKILLS -->
-<section id="skills" class="band">
+<!-- TEACHING -->
+<section id="teaching" class="band">
   <div class="wrap">
-    <div class="sec-head"><span class="num">11</span><h2>Skills & tools</h2></div>
+    <div class="sec-head"><span class="num">11</span><h2>Teaching &amp; supervision</h2></div>
+    <div class="teach">
+      <div>
+        <h3 class="sub">Courses I teach at UITS</h3>
+        <div class="tabs" id="courseTabs"></div>
+        <div class="courses" id="courses"></div>
+        <blockquote class="tquote" id="tquote"></blockquote>
+      </div>
+      <div>
+        <h3 class="sub">Undergraduate theses supervised</h3>
+        <ol class="theses" id="theses"></ol>
+        <h3 class="sub" style="margin-top:30px">Mentoring &amp; service</h3>
+        <ol class="sup" id="sup"></ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 08 SKILLS -->
+<section id="skills" class="band alt">
+  <div class="wrap">
+    <div class="sec-head"><span class="num">12</span><h2>Skills & tools</h2></div>
     <div class="grid2" id="skill-groups"></div>
   </div>
 </section>
 
 <!-- 09 LEADERSHIP -->
-<section id="leadership" class="band alt">
+<section id="leadership" class="band">
   <div class="wrap">
-    <div class="sec-head"><span class="num">12</span><h2>Leadership & service</h2></div>
+    <div class="sec-head"><span class="num">13</span><h2>Leadership & service</h2></div>
     <div class="timeline" id="lead"></div>
   </div>
 </section>
 
 <!-- 13 ENDORSEMENTS -->
-<section id="endorsements" class="band">
+<section id="endorsements" class="band alt">
   <div class="wrap">
-    <div class="sec-head"><span class="num">13</span><h2>Endorsements</h2></div>
+    <div class="sec-head"><span class="num">14</span><h2>Endorsements</h2></div>
     <div class="endorse">
       <figure class="card quote" id="quote" aria-live="polite"></figure>
       <form class="card form" id="endorseForm" data-type="Endorsement">
@@ -235,9 +261,9 @@
 </section>
 
 <!-- 11 GALLERY -->
-<section id="gallery" class="band alt">
+<section id="gallery" class="band">
   <div class="wrap">
-    <div class="sec-head"><span class="num">14</span><h2>Gallery</h2></div>
+    <div class="sec-head"><span class="num">15</span><h2>Gallery</h2></div>
     <div class="spot" id="spot">
       <div class="spot-stage" id="spotStage"><button type="button" class="zoom-btn" id="spotZoom" aria-label="Open this photo full size"></button></div>
       <div class="spot-side">
@@ -260,9 +286,9 @@
 </section>
 
 <!-- 12 RECOMMEND -->
-<section id="recommend" class="band">
+<section id="recommend" class="band alt">
   <div class="wrap">
-    <div class="sec-head"><span class="num">15</span><h2>Recommend me something</h2></div>
+    <div class="sec-head"><span class="num">16</span><h2>Recommend me something</h2></div>
     <div class="grid2">
       <form class="card form" id="paperForm" data-type="Research Paper">
         <h3><i class="fas fa-book-reader"></i> Suggest a paper</h3>
@@ -291,7 +317,7 @@
 <!-- 11 CONTACT -->
 <section id="contact" class="band contact">
   <div class="wrap">
-    <div class="sec-head"><span class="num">16</span><h2>Start a conversation</h2></div>
+    <div class="sec-head"><span class="num">17</span><h2>Start a conversation</h2></div>
     <p class="big narrow">Open to research collaborations, student supervision and conversations about safer, fairer cities. Tell me what brings you here and the message will shape itself.</p>
     <div class="talk">
       <div class="talk-side">
@@ -341,6 +367,14 @@
   </div>
 </div>
 
+<dialog id="citeBox" aria-labelledby="citeTitle">
+  <form method="dialog" class="cite-in">
+    <div class="cite-head"><h3 id="citeTitle">Cite this paper</h3><button class="cite-x" aria-label="Close"><i class="fas fa-xmark"></i></button></div>
+    <div class="tabs cite-tabs" id="citeTabs"><button type="button" class="on" data-f="apa">APA</button><button type="button" data-f="bib">BibTeX</button></div>
+    <pre id="citeText"></pre>
+    <div class="cite-foot"><button type="button" class="btn small" id="citeCopy"><i class="fas fa-copy"></i> Copy</button><span id="citeMsg" class="muted small"></span></div>
+  </form>
+</dialog>
 <script src="data.js"></script>
 <script src="bd-map.js"></script>
 <script src="app.js"></script>

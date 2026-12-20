@@ -104,6 +104,40 @@ window.SITE = {
       facts: [["347 → 37", "records to included studies"], ["78", "full texts excluded"]] }
   ],
 
+  /* News strip. date (YYYY-MM-DD) decides "Upcoming" vs "Recent"; label is what visitors see. */
+  news: [
+    { date: "2027-01-10", label: "Jan 2027", text: "Presenting “The Invisible Mobility Tax” at the 106th TRB Annual Meeting, Washington, D.C.", link: "#publications" },
+    { date: "2026-12-28", label: "28 Dec 2026", text: "Oral presentation at ISRC 2026, University of Dhaka: Paying for Safety Without a Fare", link: "#posters" },
+    { date: "2026-12-10", label: "10–12 Dec 2026", text: "Co-authored review on railway level crossing safety accepted at ICACE 2026, CUET", link: "#publications" },
+    { date: "2026-08-12", label: "Aug 2026", text: "Guest Judge for the 3-Minute Thesis competition at Speedolite 2026, IUT", link: "#experience" },
+    { date: "2026-06-01", label: "2026", text: "Sole-authored paper published in Transportation Research Part F", link: "#publications" }
+  ],
+
+  /* Teaching & supervision */
+  teaching: {
+    courses: [
+      { name: "Transportation & Traffic Engineering", kind: "Theory", icon: "fas fa-traffic-light" },
+      { name: "Transportation Engineering Lab II", kind: "Lab", icon: "fas fa-road" },
+      { name: "Fluid Mechanics", kind: "Theory", icon: "fas fa-water" },
+      { name: "Wastewater & Sanitation Engineering", kind: "Theory", icon: "fas fa-faucet-drip" },
+      { name: "Pollution Management", kind: "Theory", icon: "fas fa-smog" },
+      { name: "Geotechnical Engineering Lab I", kind: "Lab", icon: "fas fa-mountain" }
+    ],
+    supervision: [
+      { title: "Faculty advisor, Team Vision Zero", text: "N2 Corridor black-spot and road safety assessment of the Dhaka–Sylhet Highway. Special mention, Interdepartmental Poster Presentation Competition 2026.", link: "#poster-N2" },
+      { title: "Research mentor and co-author", text: "Guided undergraduate M. R. C. Sagor through a review of railway level crossing safety, accepted at ICACE 2026.", link: "#publications" },
+      { title: "Faculty Moderator, UITS Civil Engineering Club", text: "Mentoring club members and coordinating Civil Day 2025 in-house programs." },
+      { title: "Guest Judge, 3-Minute Thesis", text: "Assessed student research communication at Speedolite 2026, IUT.", link: "#experience" }
+    ],
+    theses: [
+      "Exploring Psychological Empowerment and Mode Choice Across Gender in Human-centric Transport Modes in Global South: Dhaka City",
+      "A Comprehensive Data-Driven Framework for Integrated Traffic Performance, Environmental Impact, and Sustainability Assessment of Urban Transportation Systems in Dhaka, Bangladesh",
+      "Sustainable Mobility Patterns of Students: Mode Choice, Barriers, and Shift Intentions",
+      "Understanding Active Travel Decisions in the Global South: The Role of Psychological Empowerment, Social Norms, and Built Environment"
+    ],
+    quote: { text: "She teaches Transportation and Traffic Engineering and Transportation Engineering Laboratory II, effectively connecting theoretical concepts with practical applications.", by: "Prof. Dr. Engr. Md. Rashidul Hasan, Dean, Faculty of Science and Engineering, UITS" }
+  },
+
   /* To attach a PDF: copy it into the  folder and set pdf: "file-name.pdf" */
   publications: [
     { kind: "journal", year: 2026, badge: "Under review", venue: "Transportation Research Record: Journal of the Transportation Research Board",

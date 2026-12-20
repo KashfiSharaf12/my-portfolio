@@ -142,12 +142,53 @@ function tabs(el, options, onPick) {
 }
 const cats = (arr, key) => ["All", ...new Set(arr.map(x => x[key]))].map(c => ({ v: c, label: c }));
 
+/* ---------- citations & open research ---------- */
+const citeBtn = p => `<button type="button" class="cite-b" data-cite="${S.publications.indexOf(p)}"><i class="fas fa-quote-right"></i> Cite</button>`;
+function people(str) {
+  const tok = String(str).split(/,\s*/).filter(Boolean), out = [];
+  tok.forEach(t => {
+    if (/^([A-Z]\.\s?)+$/.test(t) && out.length && !out[out.length - 1].init) { const o = out[out.length - 1]; o.init = t.replace(/\s/g, ""); }
+    else if (/\s/.test(t)) { const w = t.trim().split(/\s+/), last = w.pop(); out.push({ last, init: w.map(x => /^([A-Z]\.)+$/.test(x) ? x : x[0] + ".").join("") }); }
+    else out.push({ last: t, init: "" });
+  });
+  return out;
+}
+function cite(p, f) {
+  const a = people(p.authors), y = String(p.year).replace(/\D.*/, ""), doi = (p.doi || "").replace(/^https?:\/\/(dx\.)?doi\.org\//, "");
+  const venue = String(p.venue).split(" · ")[0];
+  if (f === "apa") {
+    const names = a.map(x => `${x.last}${x.init ? ", " + x.init.replace(/\./g, ". ").trim() : ""}`);
+    const list = names.length > 1 ? names.slice(0, -1).join(", ") + ", & " + names[names.length - 1] : names[0];
+    const status = p.badge === "Under review" ? "Manuscript under review" : "";
+    return `${list} (${status ? "n.d." : y}). ${p.title}. ${status ? status + ", " : ""}${venue}.${doi ? " https://doi.org/" + doi : ""}`;
+  }
+  const key = (a[0] ? a[0].last : "paper").toLowerCase().replace(/[^a-z]/g, "") + y + (p.title.match(/[A-Za-z]{4,}/) || ["x"])[0].toLowerCase();
+  const isJ = p.kind === "journal", f2 = (k, v) => v ? `  ${k.padEnd(9)} = {${v}},\n` : "";
+  return `@${isJ ? "article" : "inproceedings"}{${key},\n` + f2("author", a.map(x => `${x.last}, ${x.init}`.replace(/, $/, "")).join(" and ")) +
+    f2("title", p.title) + f2(isJ ? "journal" : "booktitle", venue) + f2("year", y) + f2("doi", doi) + f2("note", p.badge === "Under review" ? "Under review" : "") + "}";
+}
+(() => {
+  const box = $("citeBox"); if (!box) return; let cur = null, fmt = "apa";
+  const render = () => { $("citeText").textContent = cite(cur, fmt); $("citeMsg").textContent = ""; $("citeTabs").querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.f === fmt)); };
+  document.addEventListener("click", e => {
+    const b = e.target.closest("[data-cite]"); if (!b) return;
+    cur = S.publications[+b.dataset.cite]; render();
+    box.showModal ? box.showModal() : box.setAttribute("open", "");
+  });
+  $("citeTabs").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { fmt = b.dataset.f; render(); } });
+  $("citeCopy").addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText($("citeText").textContent); $("citeMsg").textContent = "Copied to clipboard"; }
+    catch { $("citeMsg").textContent = "Select the text above and copy it"; }
+  });
+  box.addEventListener("click", e => { if (e.target === box) box.close(); });
+})();
+
 /* ---------- publications ---------- */
 const feat = S.publications.find(p => p.featured);
 if (feat) $("featured").innerHTML = `<article class="featured">
   <div class="f-side"><span class="f-lbl">Featured paper</span><b>${esc(feat.year)}</b><span>${esc(feat.venue)}</span></div>
   <div class="f-main"><h3>${esc(feat.title)}</h3><p class="auth">${bold(feat.authors, S.name)}</p>
-  <div class="row">${feat.doi ? `<a href="${esc(feat.doi)}" target="_blank" rel="noopener"><i class="fas fa-arrow-up-right-from-square"></i> DOI</a>` : ""}${pdfBtn(feat.pdf, feat.title)}</div></div></article>`;
+  <div class="row">${feat.doi ? `<a href="${esc(feat.doi)}" target="_blank" rel="noopener"><i class="fas fa-arrow-up-right-from-square"></i> DOI</a>` : ""}${pdfBtn(feat.pdf, feat.title)}${citeBtn(feat)}</div></div></article>`;
 const nJ = S.publications.filter(p => p.kind === "journal").length, nC = S.publications.length - nJ;
 tabs($("pub-tabs"), [{ v: "all", label: `All (${S.publications.length})` }, { v: "journal", label: `Journal (${nJ})` }, { v: "conference", label: `Conference (${nC})` }], v => {
   $("pubs").innerHTML = S.publications.filter(p => v === "all" ? !p.featured : p.kind === v).sort((a, b) => b.year - a.year).map(p => `<article class="pub">
@@ -160,7 +201,7 @@ tabs($("pub-tabs"), [{ v: "all", label: `All (${S.publications.length})` }, { v:
       ${p.summary ? `<p class="sum">${esc(p.summary)}</p>` : ""}
       <div class="row">${p.doi ? `<a href="${esc(p.doi)}" target="_blank" rel="noopener"><i class="fas fa-arrow-up-right-from-square"></i> DOI</a>` : ""}
       ${pdfBtn(p.pdf, p.title)}${pdfBtn(p.abstract, p.title, "Abstract", "fa-align-left")}${pdfBtn(p.slides, p.title, "Slides", "fa-person-chalkboard")}
-      ${p.poster ? `<a href="#poster-${esc(p.poster)}"><i class="fas fa-image"></i> Poster</a>` : ""}</div>
+      ${p.poster ? `<a href="#poster-${esc(p.poster)}"><i class="fas fa-image"></i> Poster</a>` : ""}${citeBtn(p)}</div>
     </div></article>`).join("");
 });
 document.addEventListener("click", e => {
@@ -451,6 +492,26 @@ tabs($("proj-tabs"), cats(S.projects, "cat"), v => {
   $("fpAbroad").innerHTML = (S.footprintAbroad || []).map(([w, t]) => `<li><b>${esc(w)}</b><span>${esc(t)}</span></li>`).join("");
   intro();
 })();
+
+/* ---------- news strip ---------- */
+if (S.news && $("newsList")) {
+  const today = new Date().toISOString().slice(0, 10);
+  const up = S.news.filter(n => n.date >= today).sort((a, b) => a.date.localeCompare(b.date));
+  const past = S.news.filter(n => n.date < today).sort((a, b) => b.date.localeCompare(a.date));
+  $("newsList").innerHTML = [...up.map(n => [n, "up"]), ...past.map(n => [n, "past"])].map(([n, k]) =>
+    `<a class="nitem ${k}" href="${esc(n.link || "#")}"><span class="nbadge">${k === "up" ? "Upcoming" : "Recent"}</span><b>${esc(n.label)}</b><span>${esc(n.text)}</span></a>`).join("");
+}
+
+/* ---------- teaching ---------- */
+if (S.teaching && $("courses")) {
+  const T = S.teaching;
+  tabs($("courseTabs"), [{ v: "All", label: `All (${T.courses.length})` }, ...["Theory", "Lab"].map(k => ({ v: k, label: `${k} (${T.courses.filter(c => c.kind === k).length})` }))], v => {
+    $("courses").innerHTML = T.courses.filter(c => v === "All" || c.kind === v).map(c => `<div class="course"><i class="${esc(c.icon)}"></i><b>${esc(c.name)}</b><span class="ck ${c.kind === "Lab" ? "lab" : ""}">${esc(c.kind)}</span></div>`).join("");
+  });
+  $("sup").innerHTML = T.supervision.map(x => `<li>${x.link ? `<a href="${esc(x.link)}">` : "<div>"}<b>${esc(x.title)}</b><span>${esc(x.text)}</span>${x.link ? "</a>" : "</div>"}</li>`).join("");
+  $("theses").innerHTML = (T.theses || []).map(x => `<li><i class="fas fa-book-bookmark"></i><span>${esc(x)}</span></li>`).join("");
+  if (T.quote) $("tquote").innerHTML = `<p>“${esc(T.quote.text)}”</p><cite>${esc(T.quote.by)}</cite>`;
+}
 
 /* ---------- experience & leadership ---------- */
 tabs($("exp-tabs"), cats(S.experience, "cat"), v => {

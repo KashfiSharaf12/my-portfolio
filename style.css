@@ -595,3 +595,52 @@ footer{align-items:center}
 .ti .top h3{flex:1}
 .xlogo{width:auto;min-width:52px;max-width:130px;padding:5px 8px}
 .xlogo img{height:40px;width:auto;max-width:112px}
+
+/* ---------- news strip ---------- */
+.news{background:var(--ink);color:#f3e6d8;padding:14px 0}
+.news-wrap{display:flex;align-items:center;gap:18px}
+.news-k{flex:none;font:600 12.5px var(--body);letter-spacing:.12em;text-transform:uppercase;color:#f0b65c;display:flex;gap:8px;align-items:center}
+.news-list{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px;scrollbar-width:thin}
+.nitem{flex:none;scroll-snap-align:start;display:grid;grid-template-columns:auto 1fr;column-gap:10px;row-gap:2px;align-items:baseline;max-width:380px;padding:10px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.14);text-decoration:none;color:inherit;transition:background .2s,border-color .2s}
+.nitem:hover{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.35)}
+.nitem .nbadge{grid-row:span 2;align-self:start;font:600 10.5px var(--body);letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;border-radius:999px;background:rgba(255,255,255,.12);color:#e9d8c6}
+.nitem.up .nbadge{background:var(--accent);color:#fff}
+.nitem b{font:600 14px var(--body);color:#fff}
+.nitem span:last-child{font-size:13.5px;line-height:1.4;color:#d9c7b4}
+
+/* ---------- teaching ---------- */
+.teach{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:44px;align-items:start}
+.courses{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.course{display:grid;grid-template-columns:40px 1fr;column-gap:12px;align-items:center;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--card);transition:transform .2s,border-color .2s;animation:fade .4s}
+.course:hover{transform:translateY(-2px);border-color:var(--accent)}
+.course i{grid-row:span 2;width:40px;height:40px;border-radius:11px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent)}
+.course b{font-size:15px;line-height:1.3}
+.ck{justify-self:start;font:600 11px var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.ck.lab{color:var(--teal)}
+.tquote{margin:24px 0 0;padding:20px 24px;border-left:3px solid var(--accent);background:var(--card);border-radius:0 14px 14px 0}
+.tquote p{margin:0 0 8px;font:italic 19px/1.5 var(--serif);color:var(--ink)}
+.tquote cite{font-size:13px;color:var(--muted);font-style:normal}
+.sup{list-style:none;margin:0;padding:0;counter-reset:s}
+.sup li{counter-increment:s;position:relative;padding-left:46px;margin-bottom:12px}
+.sup li::before{content:counter(s,decimal-leading-zero);position:absolute;left:0;top:14px;font:600 15px var(--serif);color:var(--accent)}
+.sup a,.sup div{display:flex;flex-direction:column;gap:3px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--card);text-decoration:none;color:inherit;transition:border-color .2s}
+.sup a:hover{border-color:var(--accent)}
+.sup b{font-size:15.5px}.sup span{font-size:14px;color:var(--muted);line-height:1.5}
+@media (max-width:900px){.teach{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:520px){.courses{grid-template-columns:minmax(0,1fr)}}
+
+/* ---------- cite dialog ---------- */
+.row .cite-b{border-style:dashed}
+.row .mat{border-color:var(--teal);color:var(--teal)}
+#citeBox{border:0;border-radius:20px;padding:0;width:min(640px,92vw);box-shadow:var(--shadow-lg);background:var(--card);color:var(--ink)}
+#citeBox::backdrop{background:rgba(43,31,24,.45)}
+.cite-in{padding:24px}
+.cite-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.cite-head h3{font-size:24px}
+.cite-x{width:40px;height:40px;border-radius:50%;border:1px solid var(--line2);background:var(--card);cursor:pointer;color:var(--ink)}
+.cite-tabs{margin-bottom:12px}
+#citeText{white-space:pre-wrap;word-break:break-word;font:13.5px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:16px;margin:0 0 14px;max-height:50vh;overflow:auto}
+.cite-foot{display:flex;align-items:center;gap:14px}
+.theses{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.theses li{display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:start;padding:14px 16px;border:1px solid var(--line);border-left:3px solid var(--teal);border-radius:12px;background:var(--card);font:500 15.5px/1.45 var(--serif);color:var(--ink)}
+.theses li i{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--teal-soft);color:var(--teal);font-size:14px}
